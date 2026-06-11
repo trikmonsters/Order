@@ -2,8 +2,7 @@ name: SMM Automated Order (Full Native)
 
 on:  
   schedule:    
-    - cron: '*/5 * * * *'  
-  workflow_dispatch: 
+    - cron: '*/5 * * * *'
 
 jobs:  
   execute-order:    
