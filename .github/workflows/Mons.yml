@@ -1,43 +1,36 @@
 name: SMM Automated Order (Full Native)
 
-on:
-  schedule:
-    - cron: '*/5 * * * *'
+on:  
+  schedule:    
+    - cron: '*/5 * * * *'  
   workflow_dispatch: 
 
-jobs:
-  execute-order:
-    runs-on: ubuntu-latest
-
-    if: github.run_number <= 97
-
-
-    steps:
-      - name: Log Execution Details
-        run: |
-          echo "Memulai eksekusi: Run #${{ github.run_number }} dari 125
-
-
-      - name: Generate Random Quantity and Send API Request
-        run: |
-          MIN=100
-          MAX=140
-
-          RANDOM_QTY=$((RANDOM % (MAX - MIN + 1) + MIN))
-
-          echo "Quantity acak yang dihasilkan: $RANDOM_QTY"     
-
-          API_URL="https://smmwiz.com/api/v2"
-          API_KEY="dc79c0da20c5b66091b58a114e53ad02"
-          TARGET_LINK="https://vt.tiktok.com/ZSQyBBtRE/"
-          SERVICE_ID="19968"
-
-          RESPONSE=$(curl -s -X POST "$API_URL" \
-
-            -F "key=$API_KEY" \
-            -F "action=add" \
-            -F "service=$SERVICE_ID" \
-            -F "link=$TARGET_LINK" \
-            -F "quantity=$RANDOM_QTY")    
-
+jobs:  
+  execute-order:    
+    runs-on: ubuntu-latest    
+    if: github.run_number <= 97    
+    steps:      
+      - name: Log Execution Details        
+        run: |          
+          echo "Memulai eksekusi: Run #${{ github.run_number }} dari 97"
+          
+      - name: Generate Random Quantity and Send API Request        
+        run: |          
+          MIN=100          
+          MAX=140          
+          RANDOM_QTY=$((RANDOM % (MAX - MIN + 1) + MIN))          
+          echo "Quantity acak yang dihasilkan: $RANDOM_QTY"               
+          
+          API_URL="https://smmwiz.com/api/v2"          
+          API_KEY="dc79c0da20c5b66091b58a114e53ad02"          
+          TARGET_LINK="https://vt.tiktok.com/ZSQyBBtRE/"          
+          SERVICE_ID="19968"          
+          
+          RESPONSE=$(curl -s -X POST "$API_URL" \            
+            -F "key=$API_KEY" \            
+            -F "action=add" \            
+            -F "service=$SERVICE_ID" \            
+            -F "link=$TARGET_LINK" \            
+            -F "quantity=$RANDOM_QTY")              
+            
           echo "Respon dari SMMWIZ: $RESPONSE"
